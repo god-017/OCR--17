@@ -1,0 +1,469 @@
+{
+  "comparison_id": "CMP-20261124-053143",
+  "created_at": "2026-11-24 05:31:43",
+  "requirement_doc_name": "DEMO_REQUIREMENT_DOCUMENT.pdf",
+  "po_doc_name": "DEMO_PURCHASE_ORDER.pdf",
+  "overall_status": "MISMATCH",
+  "total_matched": 0,
+  "total_mismatched": 5,
+  "total_missing_in_po": 1,
+  "total_extra_in_po": 1,
+  "total_needs_review": 0,
+  "requirement_data": {
+    "document_type": "requirement_document",
+    "document_name": "DEMO_REQUIREMENT_DOCUMENT.pdf",
+    "document_number": "OCUREMENT",
+    "vendor_name": "Central Engineering Warehouse Sector 4. Quality inspection mandatory.",
+    "reference_number": "OCUREMENT",
+    "currency": "INR",
+    "total_amount": "Not found",
+    "payment_terms": "Delivery to Central Engineering Warehouse Sector 4. Quality inspection mandatory.",
+    "items": [
+      {
+        "item": "Industrial Centrifugal Pump",
+        "quantity": "100",
+        "specifications": "5 HP, 3 Phase, Cast Iron",
+        "rate": "42000",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-15",
+        "source_page": 1,
+        "evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase, Cast Iron 100 Nos INR 42000 2026-12-15",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      },
+      {
+        "item": "Stainless Steel Gate Valve",
+        "quantity": "50",
+        "specifications": "2 Inch, SS316 Grade",
+        "rate": "3200",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-20",
+        "source_page": 1,
+        "evidence": "Stainless Steel Gate Valve 2 Inch, SS316 Grade 50 Nos INR 3200 2026-12-20",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      },
+      {
+        "item": "High Pressure Hydraulic Hose 1/",
+        "quantity": "200",
+        "specifications": "2 Inch, 5000 PSI, 10m",
+        "rate": "1500",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-10",
+        "source_page": 1,
+        "evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI, 10m 200 Nos INR 1500 2026-12-10",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      },
+      {
+        "item": "Digital Pressure Transmitter 4-20mA Output, 0",
+        "quantity": "30",
+        "specifications": "100 Bar",
+        "rate": "18500",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-25",
+        "source_page": 1,
+        "evidence": "Digital Pressure Transmitter 4-20mA Output, 0-100 Bar 30 Nos INR 18500 2026-12-25",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      }
+    ]
+  },
+  "po_data": {
+    "document_type": "purchase_order",
+    "document_name": "DEMO_PURCHASE_ORDER.pdf",
+    "document_number": "PO",
+    "vendor_name": "Ref: AES-BLR-902",
+    "reference_number": "PO",
+    "currency": "INR",
+    "total_amount": "Not found",
+    "payment_terms": "Net 30 Days from delivery. Taxes extra as applicable.",
+    "items": [
+      {
+        "item": "Industrial Centrifugal Pump",
+        "quantity": "80",
+        "specifications": "5 HP, 3 Phase",
+        "rate": "42000",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-15",
+        "source_page": 1,
+        "evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase 80 Nos INR 42000 2026-12-15",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      },
+      {
+        "item": "Stainless Steel Gate Valve",
+        "quantity": "50",
+        "specifications": "2 Inch, SS304 Grade",
+        "rate": "3450",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-20",
+        "source_page": 1,
+        "evidence": "Stainless Steel Gate Valve 2 Inch, SS304 Grade 50 Nos INR 3450 2026-12-20",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      },
+      {
+        "item": "High Pressure Hydraulic Hose 1/",
+        "quantity": "200",
+        "specifications": "2 Inch, 5000 PSI",
+        "rate": "1500",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-22",
+        "source_page": 1,
+        "evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI 200 Nos INR 1500 2026-12-22",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      },
+      {
+        "item": "Emergency Valve Seal Kit",
+        "quantity": "10",
+        "specifications": "Nitrile Rubber 2 Inch",
+        "rate": "1200",
+        "currency": "INR",
+        "unit": "Nos",
+        "delivery_date": "2026-12-20",
+        "source_page": 1,
+        "evidence": "Emergency Valve Seal Kit Nitrile Rubber 2 Inch 10 Nos INR 1200 2026-12-20",
+        "confidence": 0.94,
+        "extraction_method": "local_tesseract_heuristic"
+      }
+    ]
+  },
+  "items": [
+    {
+      "item_id": "2b2f1b88",
+      "item_name": "Industrial Centrifugal Pump",
+      "matched_item_name": "Industrial Centrifugal Pump",
+      "overall_status": "MISMATCH",
+      "field_comparisons": {
+        "Item": {
+          "field_name": "Item",
+          "req_value": "Industrial Centrifugal Pump",
+          "po_value": "Industrial Centrifugal Pump",
+          "status": "MATCH",
+          "difference_summary": "Identical item description",
+          "req_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase, Cast Iron 100 Nos INR 42000 2026-12-15",
+          "req_page": 1,
+          "po_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase 80 Nos INR 42000 2026-12-15",
+          "po_page": 1
+        },
+        "Quantity": {
+          "field_name": "Quantity",
+          "req_value": "100",
+          "po_value": "80",
+          "status": "MISMATCH",
+          "difference_summary": "Quantity difference: 20 units (PO deficit of 20).",
+          "req_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase, Cast Iron 100 Nos INR 42000 2026-12-15",
+          "req_page": 1,
+          "po_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase 80 Nos INR 42000 2026-12-15",
+          "po_page": 1
+        },
+        "Specifications": {
+          "field_name": "Specifications",
+          "req_value": "5 HP, 3 Phase, Cast Iron",
+          "po_value": "5 HP, 3 Phase",
+          "status": "MISMATCH",
+          "difference_summary": "Specification difference: Req '5 HP, 3 Phase, Cast Iron' vs PO '5 HP, 3 Phase'",
+          "req_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase, Cast Iron 100 Nos INR 42000 2026-12-15",
+          "req_page": 1,
+          "po_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase 80 Nos INR 42000 2026-12-15",
+          "po_page": 1
+        },
+        "Rate": {
+          "field_name": "Rate",
+          "req_value": "42000",
+          "po_value": "42000",
+          "status": "MATCH",
+          "difference_summary": "Unit rates match (₹42,000.00).",
+          "req_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase, Cast Iron 100 Nos INR 42000 2026-12-15",
+          "req_page": 1,
+          "po_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase 80 Nos INR 42000 2026-12-15",
+          "po_page": 1
+        },
+        "Delivery Date": {
+          "field_name": "Delivery Date",
+          "req_value": "2026-12-15",
+          "po_value": "2026-12-15",
+          "status": "MATCH",
+          "difference_summary": "Delivery date matches (2026-12-15).",
+          "req_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase, Cast Iron 100 Nos INR 42000 2026-12-15",
+          "req_page": 1,
+          "po_evidence": "Industrial Centrifugal Pump 5 HP, 3 Phase 80 Nos INR 42000 2026-12-15",
+          "po_page": 1
+        }
+      },
+      "manual_review_required": true,
+      "review_reason": "Field discrepancies detected between Requirement and Purchase Order"
+    },
+    {
+      "item_id": "70614f0f",
+      "item_name": "Stainless Steel Gate Valve",
+      "matched_item_name": "Stainless Steel Gate Valve",
+      "overall_status": "MISMATCH",
+      "field_comparisons": {
+        "Item": {
+          "field_name": "Item",
+          "req_value": "Stainless Steel Gate Valve",
+          "po_value": "Stainless Steel Gate Valve",
+          "status": "MATCH",
+          "difference_summary": "Identical item description",
+          "req_evidence": "Stainless Steel Gate Valve 2 Inch, SS316 Grade 50 Nos INR 3200 2026-12-20",
+          "req_page": 1,
+          "po_evidence": "Stainless Steel Gate Valve 2 Inch, SS304 Grade 50 Nos INR 3450 2026-12-20",
+          "po_page": 1
+        },
+        "Quantity": {
+          "field_name": "Quantity",
+          "req_value": "50",
+          "po_value": "50",
+          "status": "MATCH",
+          "difference_summary": "Quantities match perfectly (50 units).",
+          "req_evidence": "Stainless Steel Gate Valve 2 Inch, SS316 Grade 50 Nos INR 3200 2026-12-20",
+          "req_page": 1,
+          "po_evidence": "Stainless Steel Gate Valve 2 Inch, SS304 Grade 50 Nos INR 3450 2026-12-20",
+          "po_page": 1
+        },
+        "Specifications": {
+          "field_name": "Specifications",
+          "req_value": "2 Inch, SS316 Grade",
+          "po_value": "2 Inch, SS304 Grade",
+          "status": "MISMATCH",
+          "difference_summary": "Specification difference: Req '2 Inch, SS316 Grade' vs PO '2 Inch, SS304 Grade'",
+          "req_evidence": "Stainless Steel Gate Valve 2 Inch, SS316 Grade 50 Nos INR 3200 2026-12-20",
+          "req_page": 1,
+          "po_evidence": "Stainless Steel Gate Valve 2 Inch, SS304 Grade 50 Nos INR 3450 2026-12-20",
+          "po_page": 1
+        },
+        "Rate": {
+          "field_name": "Rate",
+          "req_value": "3200",
+          "po_value": "3450",
+          "status": "MISMATCH",
+          "difference_summary": "Rate difference: ₹250.00 (PO is higher by ₹250.00).",
+          "req_evidence": "Stainless Steel Gate Valve 2 Inch, SS316 Grade 50 Nos INR 3200 2026-12-20",
+          "req_page": 1,
+          "po_evidence": "Stainless Steel Gate Valve 2 Inch, SS304 Grade 50 Nos INR 3450 2026-12-20",
+          "po_page": 1
+        },
+        "Delivery Date": {
+          "field_name": "Delivery Date",
+          "req_value": "2026-12-20",
+          "po_value": "2026-12-20",
+          "status": "MATCH",
+          "difference_summary": "Delivery date matches (2026-12-20).",
+          "req_evidence": "Stainless Steel Gate Valve 2 Inch, SS316 Grade 50 Nos INR 3200 2026-12-20",
+          "req_page": 1,
+          "po_evidence": "Stainless Steel Gate Valve 2 Inch, SS304 Grade 50 Nos INR 3450 2026-12-20",
+          "po_page": 1
+        }
+      },
+      "manual_review_required": true,
+      "review_reason": "Field discrepancies detected between Requirement and Purchase Order"
+    },
+    {
+      "item_id": "08269639",
+      "item_name": "High Pressure Hydraulic Hose 1/",
+      "matched_item_name": "High Pressure Hydraulic Hose 1/",
+      "overall_status": "MISMATCH",
+      "field_comparisons": {
+        "Item": {
+          "field_name": "Item",
+          "req_value": "High Pressure Hydraulic Hose 1/",
+          "po_value": "High Pressure Hydraulic Hose 1/",
+          "status": "MATCH",
+          "difference_summary": "Identical item description",
+          "req_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI, 10m 200 Nos INR 1500 2026-12-10",
+          "req_page": 1,
+          "po_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI 200 Nos INR 1500 2026-12-22",
+          "po_page": 1
+        },
+        "Quantity": {
+          "field_name": "Quantity",
+          "req_value": "200",
+          "po_value": "200",
+          "status": "MATCH",
+          "difference_summary": "Quantities match perfectly (200 units).",
+          "req_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI, 10m 200 Nos INR 1500 2026-12-10",
+          "req_page": 1,
+          "po_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI 200 Nos INR 1500 2026-12-22",
+          "po_page": 1
+        },
+        "Specifications": {
+          "field_name": "Specifications",
+          "req_value": "2 Inch, 5000 PSI, 10m",
+          "po_value": "2 Inch, 5000 PSI",
+          "status": "MATCH",
+          "difference_summary": "Technical specifications match.",
+          "req_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI, 10m 200 Nos INR 1500 2026-12-10",
+          "req_page": 1,
+          "po_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI 200 Nos INR 1500 2026-12-22",
+          "po_page": 1
+        },
+        "Rate": {
+          "field_name": "Rate",
+          "req_value": "1500",
+          "po_value": "1500",
+          "status": "MATCH",
+          "difference_summary": "Unit rates match (₹1,500.00).",
+          "req_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI, 10m 200 Nos INR 1500 2026-12-10",
+          "req_page": 1,
+          "po_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI 200 Nos INR 1500 2026-12-22",
+          "po_page": 1
+        },
+        "Delivery Date": {
+          "field_name": "Delivery Date",
+          "req_value": "2026-12-10",
+          "po_value": "2026-12-22",
+          "status": "MISMATCH",
+          "difference_summary": "Delivery delayed by 12 days (Committed: 2026-12-22 vs Req: 2026-12-10).",
+          "req_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI, 10m 200 Nos INR 1500 2026-12-10",
+          "req_page": 1,
+          "po_evidence": "High Pressure Hydraulic Hose 1/2 Inch, 5000 PSI 200 Nos INR 1500 2026-12-22",
+          "po_page": 1
+        }
+      },
+      "manual_review_required": true,
+      "review_reason": "Field discrepancies detected between Requirement and Purchase Order"
+    },
+    {
+      "item_id": "70f8631e",
+      "item_name": "Digital Pressure Transmitter 4-20mA Output, 0",
+      "matched_item_name": "Not found in PO",
+      "overall_status": "MISSING IN PO",
+      "field_comparisons": {
+        "Item": {
+          "field_name": "Item",
+          "req_value": "Digital Pressure Transmitter 4-20mA Output, 0",
+          "po_value": "MISSING IN PO",
+          "status": "MISSING IN PO",
+          "difference_summary": "Item required by RD but completely missing from PO.",
+          "req_evidence": "Digital Pressure Transmitter 4-20mA Output, 0-100 Bar 30 Nos INR 18500 2026-12-25",
+          "req_page": 1,
+          "po_evidence": "",
+          "po_page": 1
+        },
+        "Quantity": {
+          "field_name": "Quantity",
+          "req_value": "30",
+          "po_value": "Not found",
+          "status": "MISSING IN PO",
+          "difference_summary": "Item missing in Purchase Order",
+          "req_evidence": "Digital Pressure Transmitter 4-20mA Output, 0-100 Bar 30 Nos INR 18500 2026-12-25",
+          "req_page": 1,
+          "po_evidence": "",
+          "po_page": 1
+        },
+        "Specifications": {
+          "field_name": "Specifications",
+          "req_value": "100 Bar",
+          "po_value": "Not found",
+          "status": "MISSING IN PO",
+          "difference_summary": "Item missing in Purchase Order",
+          "req_evidence": "Digital Pressure Transmitter 4-20mA Output, 0-100 Bar 30 Nos INR 18500 2026-12-25",
+          "req_page": 1,
+          "po_evidence": "",
+          "po_page": 1
+        },
+        "Rate": {
+          "field_name": "Rate",
+          "req_value": "18500",
+          "po_value": "Not found",
+          "status": "MISSING IN PO",
+          "difference_summary": "Item missing in Purchase Order",
+          "req_evidence": "Digital Pressure Transmitter 4-20mA Output, 0-100 Bar 30 Nos INR 18500 2026-12-25",
+          "req_page": 1,
+          "po_evidence": "",
+          "po_page": 1
+        },
+        "Delivery Date": {
+          "field_name": "Delivery Date",
+          "req_value": "2026-12-25",
+          "po_value": "Not found",
+          "status": "MISSING IN PO",
+          "difference_summary": "Item missing in Purchase Order",
+          "req_evidence": "Digital Pressure Transmitter 4-20mA Output, 0-100 Bar 30 Nos INR 18500 2026-12-25",
+          "req_page": 1,
+          "po_evidence": "",
+          "po_page": 1
+        }
+      },
+      "manual_review_required": true,
+      "review_reason": "Critical requirement line item missing in vendor Purchase Order"
+    },
+    {
+      "item_id": "76ce0d7f",
+      "item_name": "Extra item in PO",
+      "matched_item_name": "Emergency Valve Seal Kit",
+      "overall_status": "EXTRA IN PO",
+      "field_comparisons": {
+        "Item": {
+          "field_name": "Item",
+          "req_value": "MISSING IN REQUIREMENT",
+          "po_value": "Emergency Valve Seal Kit",
+          "status": "EXTRA IN PO",
+          "difference_summary": "Extra item added in PO not found in Requirement Document.",
+          "req_evidence": "",
+          "req_page": 1,
+          "po_evidence": "Emergency Valve Seal Kit Nitrile Rubber 2 Inch 10 Nos INR 1200 2026-12-20",
+          "po_page": 1
+        },
+        "Quantity": {
+          "field_name": "Quantity",
+          "req_value": "Not found",
+          "po_value": "10",
+          "status": "EXTRA IN PO",
+          "difference_summary": "Unrequested item present in PO",
+          "req_evidence": "",
+          "req_page": 1,
+          "po_evidence": "Emergency Valve Seal Kit Nitrile Rubber 2 Inch 10 Nos INR 1200 2026-12-20",
+          "po_page": 1
+        },
+        "Specifications": {
+          "field_name": "Specifications",
+          "req_value": "Not found",
+          "po_value": "Nitrile Rubber 2 Inch",
+          "status": "EXTRA IN PO",
+          "difference_summary": "Unrequested item present in PO",
+          "req_evidence": "",
+          "req_page": 1,
+          "po_evidence": "Emergency Valve Seal Kit Nitrile Rubber 2 Inch 10 Nos INR 1200 2026-12-20",
+          "po_page": 1
+        },
+        "Rate": {
+          "field_name": "Rate",
+          "req_value": "Not found",
+          "po_value": "1200",
+          "status": "EXTRA IN PO",
+          "difference_summary": "Unrequested item present in PO",
+          "req_evidence": "",
+          "req_page": 1,
+          "po_evidence": "Emergency Valve Seal Kit Nitrile Rubber 2 Inch 10 Nos INR 1200 2026-12-20",
+          "po_page": 1
+        },
+        "Delivery Date": {
+          "field_name": "Delivery Date",
+          "req_value": "Not found",
+          "po_value": "2026-12-20",
+          "status": "EXTRA IN PO",
+          "difference_summary": "Unrequested item present in PO",
+          "req_evidence": "",
+          "req_page": 1,
+          "po_evidence": "Emergency Valve Seal Kit Nitrile Rubber 2 Inch 10 Nos INR 1200 2026-12-20",
+          "po_page": 1
+        }
+      },
+      "manual_review_required": true,
+      "review_reason": "Vendor Purchase Order contains item not requested in requirement document"
+    }
+  ],
+  "disclaimer": "AUTOMATED COMPARISON REPORT — FOR EVALUATION ONLY. Automated extraction does not constitute financial or legal authorization. Human verification and signatory approval required before purchase order release.",
+  "privacy_notice": "LOCAL PROCESSING — COMPANY DOCUMENTS STAY ON THIS DEVICE"
+}

@@ -1,0 +1,213 @@
+import {
+  Notebook, DocumentItem, DocumentPage, Conversation,
+  OCREngineInfo, OCRSettings, OCRUsage, ModelsOverview, CitationItem
+} from '../types';
+
+const API_BASE = '/api';
+
+async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(url, options);
+  if (!res.ok) {
+    let errMessage = `Error ${res.status}: ${res.statusText}`;
+    try {
+      const data = await res.json();
+      if (data.detail) errMessage = data.detail;
+    } catch {}
+    throw new Error(errMessage);
+  }
+  return res.json();
+}
+
+export const api = {
+  // Notebooks
+  async getNotebooks(): Promise<Notebook[]> {
+    return fetchJson(`${API_BASE}/notebooks`);
+  },
+  async createNotebook(name: string, description?: string): Promise<Notebook> {
+    return fetchJson(`${API_BASE}/notebooks`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, description })
+    });
+  },
+  async updateNotebook(id: string, name: string, description?: string): Promise<Notebook> {
+    return fetchJson(`${API_BASE}/notebooks/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, description })
+    });
+  },
+  async deleteNotebook(id: string): Promise<void> {
+    await fetch(`${API_BASE}/notebooks/${id}`, { method: 'DELETE' });
+  },
+
+  // Documents
+  async getDocuments(notebookId?: string): Promise<DocumentItem[]> {
+    const url = notebookId ? `${API_BASE}/documents?notebook_id=${notebookId}` : `${API_BASE}/documents`;
+    return fetchJson(url);
+  },
+  async getDocument(id: string): Promise<DocumentItem> {
+    return fetchJson(`${API_BASE}/documents/${id}`);
+  },
+  async uploadDocuments(files: File[], notebookId?: string, ocrEngine?: string): Promise<DocumentItem[]> {
+    const formData = new FormData();
+    files.forEach(f => formData.append('files', f));
+    if (notebookId) formData.append('notebook_id', notebookId);
+    if (ocrEngine) formData.append('ocr_engine', ocrEngine);
+
+    const res = await fetch(`${API_BASE}/documents/upload`, {
+      method: 'POST',
+      body: formData
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Upload failed');
+    }
+    return res.json();
+  },
+  async deleteDocument(id: string): Promise<void> {
+    await fetch(`${API_BASE}/documents/${id}`, { method: 'DELETE' });
+  },
+  async reprocessDocument(id: string, ocrEngine?: string): Promise<DocumentItem> {
+    const url = ocrEngine
+      ? `${API_BASE}/documents/${id}/reprocess?ocr_engine=${ocrEngine}`
+      : `${API_BASE}/documents/${id}/reprocess`;
+    return fetchJson(url, { method: 'POST' });
+  },
+  async getPagePreview(docId: string, pageNumber: number): Promise<{
+    page_number: number;
+    extracted_text: string;
+    is_scanned: boolean;
+    ocr_applied: boolean;
+    ocr_engine?: string;
+    thumbnail_available: boolean;
+  }> {
+    return fetchJson(`${API_BASE}/documents/${docId}/pages/${pageNumber}`);
+  },
+
+  // OCR
+  async getOcrEngines(): Promise<OCREngineInfo[]> {
+    return fetchJson(`${API_BASE}/ocr/engines`);
+  },
+  async getOcrSettings(): Promise<OCRSettings> {
+    return fetchJson(`${API_BASE}/ocr/settings`);
+  },
+  async updateOcrSettings(settings: {
+    engine?: string;
+    baidu_monthly_limit?: number;
+    cloud_consent_given?: boolean;
+  }): Promise<OCRSettings> {
+    return fetchJson(`${API_BASE}/ocr/settings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(settings)
+    });
+  },
+  async saveBaiduCredentials(apiKey: string, secretKey: string): Promise<void> {
+    await fetchJson(`${API_BASE}/ocr/baidu/credentials`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ api_key: apiKey, secret_key: secretKey })
+    });
+  },
+  async removeBaiduCredentials(): Promise<void> {
+    await fetchJson(`${API_BASE}/ocr/baidu/credentials`, { method: 'DELETE' });
+  },
+  async validateBaiduCredentials(apiKey?: string, secretKey?: string): Promise<{
+    is_valid: boolean;
+    message: string;
+    access_token_obtained: boolean;
+    sample_ocr_tested: boolean;
+  }> {
+    const body = (apiKey && secretKey) ? JSON.stringify({ api_key: apiKey, secret_key: secretKey }) : undefined;
+    return fetchJson(`${API_BASE}/ocr/baidu/validate`, {
+      method: 'POST',
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body
+    });
+  },
+  async getOcrUsage(): Promise<OCRUsage> {
+    return fetchJson(`${API_BASE}/ocr/usage`);
+  },
+
+  // Models (Local LLM)
+  async getModels(refresh: boolean = false): Promise<ModelsOverview> {
+    return fetchJson(`${API_BASE}/models?refresh=${refresh}`);
+  },
+  async getModelStatus(refresh: boolean = true): Promise<any> {
+    return fetchJson(`${API_BASE}/models/status?refresh=${refresh}`);
+  },
+  async selectModel(modelName: string): Promise<void> {
+    await fetchJson(`${API_BASE}/models/select`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model_name: modelName })
+    });
+  },
+
+  // Chat & Conversations
+  async chat(params: {
+    question: string;
+    notebook_id?: string;
+    conversation_id?: string;
+    model_name?: string;
+    rag_enabled?: boolean;
+  }): Promise<{
+    conversation_id: string;
+    message_id: string;
+    answer: string;
+    citations: CitationItem[];
+    grounded: boolean;
+    rag_enabled?: boolean;
+  }> {
+    return fetchJson(`${API_BASE}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params)
+    });
+  },
+  async updateConversationMode(conversationId: string, ragEnabled: boolean): Promise<Conversation> {
+    return fetchJson(`${API_BASE}/chat/conversations/${conversationId}/mode`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rag_enabled: ragEnabled })
+    });
+  },
+  async getConversations(notebookId?: string): Promise<Conversation[]> {
+    const url = notebookId ? `${API_BASE}/chat/conversations?notebook_id=${notebookId}` : `${API_BASE}/chat/conversations`;
+    return fetchJson(url);
+  },
+  async getConversation(id: string): Promise<Conversation> {
+    return fetchJson(`${API_BASE}/chat/conversations/${id}`);
+  },
+  async deleteConversation(id: string): Promise<void> {
+    await fetch(`${API_BASE}/chat/conversations/${id}`, { method: 'DELETE' });
+  },
+
+  // Purchase Order Comparison
+  async comparePOFiles(reqFile: File, poFile: File): Promise<any> {
+    const formData = new FormData();
+    formData.append('requirement_file', reqFile);
+    formData.append('po_file', poFile);
+
+    const res = await fetch(`${API_BASE}/po-comparison/compare-files`, {
+      method: 'POST',
+      body: formData
+    });
+    if (!res.ok) {
+      let msg = `Comparison failed: ${res.statusText}`;
+      try {
+        const err = await res.json();
+        if (err.detail) msg = err.detail;
+      } catch {}
+      throw new Error(msg);
+    }
+    return res.json();
+  },
+  async getPOPrivacyStatus(): Promise<any> {
+    return fetchJson(`${API_BASE}/po-comparison/privacy-status`);
+  },
+  getPOExportUrl(comparisonId: string, format: 'pdf' | 'csv' | 'json'): string {
+    return `${API_BASE}/po-comparison/reports/${comparisonId}/export/${format}`;
+  }
+};

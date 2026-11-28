@@ -1,0 +1,6 @@
+installer_staging/
+**/node_modules/
+.env
+**/__pycache__/
+.venv/
+venv/
