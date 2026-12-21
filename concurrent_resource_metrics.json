@@ -1,0 +1,35 @@
+{
+  "standalone_ollama": {
+    "llm_status": 200,
+    "llm_ms": 3421.7,
+    "embed_status": 200,
+    "embed_ms": 342.6,
+    "system_cpu_pct": 19.6,
+    "process_ram_mb": 1651.6,
+    "gpu_vram_mb": 2677.0
+  },
+  "concurrent_paddleocr_plus_ollama": {
+    "llm_status": 200,
+    "llm_ms": 13739.5,
+    "embed_status": 200,
+    "embed_ms": 262.1,
+    "ocr_engine": "paddleocr",
+    "ocr_status": "success",
+    "ocr_ms": 21903.38,
+    "system_cpu_pct": 71.9,
+    "process_ram_mb": 1652.1,
+    "gpu_vram_mb": 2677.0
+  },
+  "concurrent_pp_structurev3_plus_ollama": {
+    "llm_status": 200,
+    "llm_ms": 22935.8,
+    "embed_status": 200,
+    "embed_ms": 4016.3,
+    "ocr_engine": "pp_structurev3",
+    "ocr_status": "success",
+    "ocr_ms": 29869.41,
+    "system_cpu_pct": 63.7,
+    "process_ram_mb": 1798.2,
+    "gpu_vram_mb": 2677.0
+  }
+}

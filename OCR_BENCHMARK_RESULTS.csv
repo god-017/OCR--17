@@ -1,0 +1,28 @@
+case_id,category,engine_id,engine_label,pages,cer,wer,table_cell_accuracy_pct,po_field_accuracy_pct,avg_page_ms,total_doc_ms,peak_ram_mb,vram_mb,failed_pages
+digital_pdf,Digital PDF (Rasterized Page OCR Check),tesseract,Tesseract 5.4.0,1,0.0027,0.0152,N/A,100.0,1482.5,1531.9,1754.0,0.0,0
+digital_pdf,Digital PDF (Rasterized Page OCR Check),paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0,0.0,N/A,100.0,39255.4,39312.5,2029.9,0.0,0
+digital_pdf,Digital PDF (Rasterized Page OCR Check),pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.0477,0.3636,N/A,100.0,128954.9,129052.7,1884.9,0.0,0
+scanned_pdf,Scanned PDF,tesseract,Tesseract 5.4.0,1,0.168,0.2632,60.0,55.6,2314.9,2357.6,700.9,0.0,0
+scanned_pdf,Scanned PDF,paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0,0.0,100.0,100.0,34456.5,34500.0,974.3,0.0,0
+scanned_pdf,Scanned PDF,pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.0028,0.0351,100.0,100.0,89007.9,89080.3,974.5,0.0,0
+mobile_photo,Mobile-Photographed PO,tesseract,Tesseract 5.4.0,1,0.0,0.0,100.0,100.0,1906.3,1958.0,804.4,0.0,0
+mobile_photo,Mobile-Photographed PO,paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0,0.0,100.0,100.0,23825.7,23872.7,1062.6,0.0,0
+mobile_photo,Mobile-Photographed PO,pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.0303,0.2632,93.3,100.0,51604.3,51652.6,1541.3,0.0,0
+multipage_pdf,Multipage Document (2 Pages),tesseract,Tesseract 5.4.0,2,0.1716,0.2766,60.0,55.6,1087.2,2265.5,1560.0,0.0,0
+multipage_pdf,Multipage Document (2 Pages),paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),2,0.0,0.0,100.0,100.0,29806.4,59702.3,1525.4,0.0,0
+multipage_pdf,Multipage Document (2 Pages),pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),2,0.0033,0.0426,100.0,100.0,62851.3,125813.2,1630.7,0.0,0
+rotated_page,Rotated Page (+6.5 deg),tesseract,Tesseract 5.4.0,1,0.0661,0.1404,100.0,100.0,1201.6,1242.6,1631.1,0.0,0
+rotated_page,Rotated Page (+6.5 deg),paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0,0.0,100.0,100.0,27896.1,27950.4,1520.3,0.0,0
+rotated_page,Rotated Page (+6.5 deg),pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.0055,0.0702,93.3,100.0,66819.6,66867.4,1634.1,0.0,0
+low_res,Low-Resolution Scan (~72 DPI),tesseract,Tesseract 5.4.0,1,0.6391,0.8772,0.0,11.1,681.9,731.1,1634.2,0.0,0
+low_res,Low-Resolution Scan (~72 DPI),paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0496,0.2807,60.0,66.7,19226.7,19283.0,1592.7,0.0,0
+low_res,Low-Resolution Scan (~72 DPI),pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.2369,0.6491,46.7,66.7,54569.6,54621.1,1662.6,0.0,0
+dense_table,Dense Table (6 Rows x 5 Cols),tesseract,Tesseract 5.4.0,1,0.0033,0.0208,97.1,100.0,1049.4,1091.3,1662.7,0.0,0
+dense_table,Dense Table (6 Rows x 5 Cols),paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0,0.0,100.0,100.0,28721.5,28769.7,1546.8,0.0,0
+dense_table,Dense Table (6 Rows x 5 Cols),pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.0017,0.0208,100.0,100.0,72347.6,72398.9,1635.2,0.0,0
+mixed_language,Mixed-Language (EN + French/German Latin),tesseract,Tesseract 5.4.0,1,0.0728,0.1818,100.0,90.9,933.9,976.7,1635.3,0.0,0
+mixed_language,Mixed-Language (EN + French/German Latin),paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0,0.0,100.0,100.0,23355.2,23400.6,1514.1,0.0,0
+mixed_language,Mixed-Language (EN + French/German Latin),pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.0028,0.0364,100.0,100.0,54849.7,54890.7,1585.2,0.0,0
+handwritten_experimental,Handwritten Bill (Experimental Cursive),tesseract,Tesseract 5.4.0,1,0.0991,0.2353,80.0,100.0,1004.0,1053.6,1585.4,0.0,0
+handwritten_experimental,Handwritten Bill (Experimental Cursive),paddleocr,PaddleOCR 3.7.0 (PP-OCRv6),1,0.0093,0.0392,100.0,100.0,22142.7,22193.9,1563.2,0.0,0
+handwritten_experimental,Handwritten Bill (Experimental Cursive),pp_structurev3,PaddleOCR 3.7.0 (PP-StructureV3),1,0.031,0.1765,93.3,88.9,55806.7,55850.2,1584.6,0.0,0

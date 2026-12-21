@@ -1,0 +1,394 @@
+[
+  {
+    "case_id": "digital_pdf",
+    "category": "Digital PDF (Rasterized Page OCR Check)",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\01_digital_po.pdf",
+    "type": "pdf",
+    "reference_text": "PURCHASE ORDER\nPO Number: PO-2026-8812 | Date: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description | Specification | Quantity | Unit Rate | Delivery Date\nIndustrial Centrifugal Pump | 5 HP 3 Phase | 25 | 45000 | 2026-12-15\nStainless Steel Gate Valve | 2 Inch SS316 | 100 | 3200 | 2026-12-20\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "PO-2026-8812",
+      "Industrial Centrifugal Pump",
+      "25",
+      "45000",
+      "2026-12-15",
+      "Stainless Steel Gate Valve",
+      "100",
+      "3200"
+    ],
+    "table_rows": []
+  },
+  {
+    "case_id": "scanned_pdf",
+    "category": "Scanned PDF",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\02_scanned_po.pdf",
+    "type": "pdf",
+    "reference_text": "PURCHASE ORDER Page 1 of 1\nPO Number: PO-2026-8812\nDate: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description Specification Quantity Unit Rate Delivery Date\nIndustrial Centrifugal Pump 5 HP 3 Phase 25 45000 2026-12-15\nStainless Steel Gate Valve 2 Inch SS316 100 3200 2026-12-20\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "PO-2026-8812",
+      "Industrial Centrifugal Pump",
+      "25",
+      "45000",
+      "2026-12-15",
+      "Stainless Steel Gate Valve",
+      "100",
+      "3200",
+      "2026-12-20"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Industrial Centrifugal Pump",
+        "5 HP 3 Phase",
+        "25",
+        "45000",
+        "2026-12-15"
+      ],
+      [
+        "Stainless Steel Gate Valve",
+        "2 Inch SS316",
+        "100",
+        "3200",
+        "2026-12-20"
+      ]
+    ]
+  },
+  {
+    "case_id": "mobile_photo",
+    "category": "Mobile-Photographed PO",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\03_mobile_photo_po.jpg",
+    "type": "image",
+    "reference_text": "PURCHASE ORDER Page 1 of 1\nPO Number: PO-2026-8812\nDate: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description Specification Quantity Unit Rate Delivery Date\nIndustrial Centrifugal Pump 5 HP 3 Phase 25 45000 2026-12-15\nStainless Steel Gate Valve 2 Inch SS316 100 3200 2026-12-20\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "PO-2026-8812",
+      "Industrial Centrifugal Pump",
+      "25",
+      "45000",
+      "2026-12-15",
+      "Stainless Steel Gate Valve",
+      "100",
+      "3200",
+      "2026-12-20"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Industrial Centrifugal Pump",
+        "5 HP 3 Phase",
+        "25",
+        "45000",
+        "2026-12-15"
+      ],
+      [
+        "Stainless Steel Gate Valve",
+        "2 Inch SS316",
+        "100",
+        "3200",
+        "2026-12-20"
+      ]
+    ]
+  },
+  {
+    "case_id": "multipage_pdf",
+    "category": "Multipage Document (2 Pages)",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\04_multipage_po.pdf",
+    "type": "pdf",
+    "reference_text": "PURCHASE ORDER Page 1 of 2\nPO Number: PO-2026-8812\nDate: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description Specification Quantity Unit Rate Delivery Date\nIndustrial Centrifugal Pump 5 HP 3 Phase 25 45000 2026-12-15\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.\nPURCHASE ORDER Page 2 of 2\nPO Number: PO-2026-8812\nDate: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description Specification Quantity Unit Rate Delivery Date\nStainless Steel Gate Valve 2 Inch SS316 100 3200 2026-12-20\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "3200",
+      "25",
+      "Industrial Centrifugal Pump",
+      "100",
+      "2026-12-20",
+      "45000",
+      "2026-12-15",
+      "PO-2026-8812",
+      "Stainless Steel Gate Valve"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Industrial Centrifugal Pump",
+        "5 HP 3 Phase",
+        "25",
+        "45000",
+        "2026-12-15"
+      ],
+      [
+        "Stainless Steel Gate Valve",
+        "2 Inch SS316",
+        "100",
+        "3200",
+        "2026-12-20"
+      ]
+    ]
+  },
+  {
+    "case_id": "rotated_page",
+    "category": "Rotated Page (+6.5 deg)",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\05_rotated_po.png",
+    "type": "image",
+    "reference_text": "PURCHASE ORDER Page 1 of 1\nPO Number: PO-2026-8812\nDate: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description Specification Quantity Unit Rate Delivery Date\nIndustrial Centrifugal Pump 5 HP 3 Phase 25 45000 2026-12-15\nStainless Steel Gate Valve 2 Inch SS316 100 3200 2026-12-20\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "PO-2026-8812",
+      "Industrial Centrifugal Pump",
+      "25",
+      "45000",
+      "2026-12-15",
+      "Stainless Steel Gate Valve",
+      "100",
+      "3200",
+      "2026-12-20"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Industrial Centrifugal Pump",
+        "5 HP 3 Phase",
+        "25",
+        "45000",
+        "2026-12-15"
+      ],
+      [
+        "Stainless Steel Gate Valve",
+        "2 Inch SS316",
+        "100",
+        "3200",
+        "2026-12-20"
+      ]
+    ]
+  },
+  {
+    "case_id": "low_res",
+    "category": "Low-Resolution Scan (~72 DPI)",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\06_low_res_po.png",
+    "type": "image",
+    "reference_text": "PURCHASE ORDER Page 1 of 1\nPO Number: PO-2026-8812\nDate: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description Specification Quantity Unit Rate Delivery Date\nIndustrial Centrifugal Pump 5 HP 3 Phase 25 45000 2026-12-15\nStainless Steel Gate Valve 2 Inch SS316 100 3200 2026-12-20\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "PO-2026-8812",
+      "Industrial Centrifugal Pump",
+      "25",
+      "45000",
+      "2026-12-15",
+      "Stainless Steel Gate Valve",
+      "100",
+      "3200",
+      "2026-12-20"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Industrial Centrifugal Pump",
+        "5 HP 3 Phase",
+        "25",
+        "45000",
+        "2026-12-15"
+      ],
+      [
+        "Stainless Steel Gate Valve",
+        "2 Inch SS316",
+        "100",
+        "3200",
+        "2026-12-20"
+      ]
+    ]
+  },
+  {
+    "case_id": "dense_table",
+    "category": "Dense Table (6 Rows x 5 Cols)",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\07_dense_table_po.png",
+    "type": "image",
+    "reference_text": "PURCHASE ORDER Page 1 of 1\nPO Number: PO-2026-9901\nDate: 2026-12-15 | Currency: INR\nVendor: Apex Engineering Solutions Pvt Ltd\nItem Description Specification Quantity Unit Rate Delivery Date\nIndustrial Centrifugal Pump 5 HP 3 Phase 25 45000 2026-12-15\nStainless Steel Gate Valve 2 Inch SS316 100 3200 2026-12-20\nHigh Pressure Hydraulic Hose 5000 PSI 10m 200 1500 2026-12-10\nDigital Pressure Transmitter 0-100 Bar 4-20mA 30 18500 2026-12-25\nCast Iron Check Valve 4 Inch Flanged 40 5600 2026-12-18\nRotary Air Compressor 15 HP 10 Bar 5 125000 2026-12-28\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "PO-2026-9901",
+      "Industrial Centrifugal Pump",
+      "25",
+      "45000",
+      "2026-12-15",
+      "Stainless Steel Gate Valve",
+      "100",
+      "3200",
+      "2026-12-20",
+      "High Pressure Hydraulic Hose",
+      "200",
+      "1500",
+      "2026-12-10",
+      "Digital Pressure Transmitter",
+      "30",
+      "18500",
+      "2026-12-25",
+      "Cast Iron Check Valve",
+      "40",
+      "5600",
+      "2026-12-18",
+      "Rotary Air Compressor",
+      "5",
+      "125000",
+      "2026-12-28"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Industrial Centrifugal Pump",
+        "5 HP 3 Phase",
+        "25",
+        "45000",
+        "2026-12-15"
+      ],
+      [
+        "Stainless Steel Gate Valve",
+        "2 Inch SS316",
+        "100",
+        "3200",
+        "2026-12-20"
+      ],
+      [
+        "High Pressure Hydraulic Hose",
+        "5000 PSI 10m",
+        "200",
+        "1500",
+        "2026-12-10"
+      ],
+      [
+        "Digital Pressure Transmitter",
+        "0-100 Bar 4-20mA",
+        "30",
+        "18500",
+        "2026-12-25"
+      ],
+      [
+        "Cast Iron Check Valve",
+        "4 Inch Flanged",
+        "40",
+        "5600",
+        "2026-12-18"
+      ],
+      [
+        "Rotary Air Compressor",
+        "15 HP 10 Bar",
+        "5",
+        "125000",
+        "2026-12-28"
+      ]
+    ]
+  },
+  {
+    "case_id": "mixed_language",
+    "category": "Mixed-Language (EN + French/German Latin)",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\08_mixed_lang_po.png",
+    "type": "image",
+    "reference_text": "PURCHASE ORDER Page 1 of 1\nPO Number: PO-EU-2026-104\nDate: 2026-12-15 | Currency: EUR\nVendor: Société Générale Équipement München\nItem Description Specification Quantity Unit Rate Delivery Date\nPompe Centrifuge Industrielle 5 HP 3 Phase 15 480 2026-12-18\nVanne Acier Inoxydable 50 mm DN50 60 85 2026-12-22\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "PO-EU-2026-104",
+      "Pompe Centrifuge Industrielle",
+      "15",
+      "480",
+      "2026-12-18",
+      "Vanne Acier Inoxydable",
+      "60",
+      "85",
+      "2026-12-22",
+      "Société",
+      "München"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Pompe Centrifuge Industrielle",
+        "5 HP 3 Phase",
+        "15",
+        "480",
+        "2026-12-18"
+      ],
+      [
+        "Vanne Acier Inoxydable",
+        "50 mm DN50",
+        "60",
+        "85",
+        "2026-12-22"
+      ]
+    ]
+  },
+  {
+    "case_id": "handwritten_experimental",
+    "category": "Handwritten Bill (Experimental Cursive)",
+    "file": "D:\\ocrllm\\backend\\tests\\benchmark_dataset\\09_handwritten_bill_exp.png",
+    "type": "image",
+    "reference_text": "PURCHASE ORDER Page 1 of 1\nPO Number: BILL-2026-44\nDate: 2026-12-15 | Currency: INR\nVendor: Kiran Hardware Store\nItem Description Specification Quantity Unit Rate Delivery Date\nHydraulic Pump Seal Standard NBR 12 450 2026-12-14\nCopper Gasket Ring 2 Inch 30 120 2026-12-14\nTerms: Net 30 Days. Delivery to Warehouse Sector 4.",
+    "expected_fields": [
+      "BILL-2026-44",
+      "Hydraulic Pump Seal",
+      "12",
+      "450",
+      "2026-12-14",
+      "Copper Gasket Ring",
+      "30",
+      "120",
+      "2026-12-14"
+    ],
+    "table_rows": [
+      [
+        "Item Description",
+        "Specification",
+        "Quantity",
+        "Unit Rate",
+        "Delivery Date"
+      ],
+      [
+        "Hydraulic Pump Seal",
+        "Standard NBR",
+        "12",
+        "450",
+        "2026-12-14"
+      ],
+      [
+        "Copper Gasket Ring",
+        "2 Inch",
+        "30",
+        "120",
+        "2026-12-14"
+      ]
+    ]
+  }
+]
