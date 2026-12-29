@@ -64,7 +64,7 @@ export const PageViewerModal: React.FC<PageViewerModalProps> = ({
     }
   };
 
-  const thumbnailUrl = `/api/documents/${documentId}/pages/${currentPage}/thumbnail`;
+  const thumbnailUrl = api.getThumbnailUrl(documentId, currentPage);
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">

@@ -16,6 +16,8 @@ from app.schemas.schemas import (
     OCREngineInfo, OCRSettingsResponse, OCRSettingsUpdate,
     BaiduCredentialInput, BaiduValidateResponse, OCRUsageResponse
 )
+from app.services.auth import AuthenticatedUser, require_admin
+from app.services.logging_config import audit_log
 from app.config import settings
 
 router = APIRouter(prefix="/api/ocr", tags=["ocr"])
@@ -49,13 +51,22 @@ def get_ocr_settings(db: Session = Depends(get_db)):
     )
 
 @router.post("/settings", response_model=OCRSettingsResponse)
-def update_ocr_settings(payload: OCRSettingsUpdate, db: Session = Depends(get_db)):
+def update_ocr_settings(
+    payload: OCRSettingsUpdate,
+    current_user: AuthenticatedUser = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
     """Update active OCR engine, custom quota limits, and cloud consent."""
     if payload.engine is not None:
         if payload.engine not in ["local", "paddleocr", "pp_structurev3", "baidu"]:
             raise HTTPException(
                 status_code=400,
                 detail="Invalid engine. Must be 'local', 'paddleocr', 'pp_structurev3', or 'baidu'",
+            )
+        if payload.engine == "baidu" and not settings.ALLOW_CLOUD_OCR:
+            raise HTTPException(
+                status_code=403,
+                detail="Cloud OCR (Baidu) is disabled by company server security policy (ALLOW_CLOUD_OCR=False).",
             )
         
         # If switching to Baidu, verify credentials exist
@@ -87,18 +98,25 @@ def update_ocr_settings(payload: OCRSettingsUpdate, db: Session = Depends(get_db
             c_setting.value = val_str
 
     db.commit()
+    audit_log("ocr.settings_updated", actor=current_user.username, details={"engine": payload.engine})
     return get_ocr_settings(db)
 
 @router.post("/baidu/credentials")
-def save_baidu_credentials(payload: BaiduCredentialInput):
-    """Store Baidu API credentials in Windows Credential Manager."""
+def save_baidu_credentials(
+    payload: BaiduCredentialInput,
+    current_user: AuthenticatedUser = Depends(require_admin),
+):
+    """Store Baidu API credentials (only when ALLOW_CLOUD_OCR=True)."""
+    if not settings.ALLOW_CLOUD_OCR:
+        raise HTTPException(status_code=403, detail="Cloud OCR credentials are disabled by company security policy.")
     if not payload.api_key.strip() or not payload.secret_key.strip():
         raise HTTPException(status_code=400, detail="API Key and Secret Key cannot be blank")
 
     success = set_baidu_credentials(payload.api_key, payload.secret_key)
     if not success:
-        raise HTTPException(status_code=500, detail="Failed to securely store credentials in Windows Credential Manager")
+        raise HTTPException(status_code=500, detail="Failed to securely store credentials")
 
+    audit_log("ocr.baidu_credentials_saved", actor=current_user.username)
     return {"status": "saved", "message": "Baidu API credentials securely stored"}
 
 @router.delete("/baidu/credentials")

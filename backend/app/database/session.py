@@ -151,3 +151,33 @@ def init_db():
         cursor.close()
     finally:
         raw_conn.close()
+
+    # Bootstrap initial admin user if configured via environment variables and users table is empty
+    bootstrap_admin_user()
+
+
+def bootstrap_admin_user() -> None:
+    """Create initial admin account only from explicit env vars when zero users exist."""
+    import os
+    from .models import User
+    from app.services.auth import hash_password
+
+    pw_hash = os.environ.get("OPENNOTEBOOK_ADMIN_PASSWORD_HASH") or settings.BOOTSTRAP_ADMIN_PASSWORD_HASH
+    raw_pw = os.environ.get("OPENNOTEBOOK_ADMIN_PASSWORD") or settings.BOOTSTRAP_ADMIN_PASSWORD
+    admin_user = os.environ.get("OPENNOTEBOOK_ADMIN_USERNAME") or settings.BOOTSTRAP_ADMIN_USERNAME
+
+    if not pw_hash and not raw_pw:
+        return
+
+    db = SessionLocal()
+    try:
+        if db.query(User).count() == 0:
+            final_hash = pw_hash if pw_hash else hash_password(raw_pw)
+            db.add(User(username=admin_user, full_name="System Administrator", role="admin", password_hash=final_hash, is_active=True))
+            safe_commit(db)
+            logger.info(f"Bootstrapped initial admin user '{admin_user}' cleanly.")
+    except Exception as exc:
+        logger.warning(f"Admin bootstrap skipped: {exc}")
+        db.rollback()
+    finally:
+        db.close()

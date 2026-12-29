@@ -7,6 +7,11 @@ from sqlalchemy.orm import sessionmaker
 
 # Set test environment
 os.environ["OPENNOTEBOOK_DATA_DIR"] = str(Path(__file__).parent / "test_data")
+os.environ.setdefault("OPENNOTEBOOK_AUTH_ENABLED", "false")
+os.environ.setdefault("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+
+from app.config import settings
+settings.ALLOW_CLOUD_OCR = True  # Allow Baidu unit tests inside isolated test suite
 
 from app.database.models import Base
 from app.database.session import init_fts5

@@ -6,10 +6,11 @@ import { DocumentUploader } from './components/DocumentUploader';
 import { SettingsModal } from './components/SettingsModal';
 import { PageViewerModal } from './components/PageViewerModal';
 import { POComparisonView } from './components/POComparisonView';
+import { LoginView } from './components/LoginView';
 import {
   Notebook, DocumentItem, ChatMessage, CitationItem, OCRSettings, ModelsOverview
 } from './types';
-import { api } from './services/api';
+import { api, AuthUser, getAuthToken, onUnauthorized } from './services/api';
 import { X } from 'lucide-react';
 
 export const App: React.FC = () => {
@@ -46,6 +47,12 @@ export const App: React.FC = () => {
   const [isSourcesCollapsed, setIsSourcesCollapsed] = useState(false);
   const [activeView, setActiveView] = useState<'notebook' | 'po_comparison'>('notebook');
 
+  // Auth State
+  const [authReady, setAuthReady] = useState(false);
+  const [authRequired, setAuthRequired] = useState(false);
+  const [bootstrapRequired, setBootstrapRequired] = useState(false);
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
+
   // Settings & Models State
   const [ocrSettings, setOcrSettings] = useState<OCRSettings | null>(null);
   const [modelsData, setModelsData] = useState<ModelsOverview | null>(null);
@@ -66,13 +73,48 @@ export const App: React.FC = () => {
   });
 
   useEffect(() => {
-    initApp();
+    onUnauthorized(() => {
+      setCurrentUser(null);
+      setAuthRequired(true);
+    });
+    checkSessionAndInit();
   }, []);
 
+  const checkSessionAndInit = async () => {
+    try {
+      const st = await api.getAuthStatus();
+      setBootstrapRequired(st.bootstrap_required);
+      if (st.auth_enabled) {
+        const token = getAuthToken();
+        if (!token) {
+          setAuthRequired(true);
+          setAuthReady(true);
+          return;
+        }
+        try {
+          const me = await api.getMe();
+          setCurrentUser(me);
+          setAuthRequired(false);
+        } catch {
+          api.logout();
+          setAuthRequired(true);
+          setAuthReady(true);
+          return;
+        }
+      }
+      setAuthReady(true);
+      await initApp();
+    } catch {
+      setAuthReady(true);
+      await initApp();
+    }
+  };
+
   useEffect(() => {
+    if (!authReady || authRequired) return;
     loadDocuments();
     loadConversations();
-  }, [activeNotebook]);
+  }, [activeNotebook, authReady, authRequired]);
 
   // Auto-poll document status while any document is indexing
   useEffect(() => {
@@ -286,6 +328,33 @@ export const App: React.FC = () => {
     });
   };
 
+  const handleLogout = () => {
+    api.logout();
+    setCurrentUser(null);
+    setAuthRequired(true);
+  };
+
+  if (!authReady) {
+    return (
+      <div className="min-h-screen w-screen flex items-center justify-center bg-[#f8f9fa] dark:bg-[#0e1017] text-xs text-[#5f6368]">
+        Connecting to OpenNotebook AI server...
+      </div>
+    );
+  }
+
+  if (authRequired) {
+    return (
+      <LoginView
+        bootstrapRequired={bootstrapRequired}
+        onLoginSuccess={async (user) => {
+          setCurrentUser(user);
+          setAuthRequired(false);
+          await initApp();
+        }}
+      />
+    );
+  }
+
   return (
     <div className={`flex flex-col h-screen w-screen overflow-hidden transition-colors ${
       isDarkMode ? 'dark bg-[#0e1017] text-[#f1f3f4]' : 'bg-[#ffffff] text-[#1f1f1f]'
@@ -304,6 +373,8 @@ export const App: React.FC = () => {
         onToggleTheme={() => setIsDarkMode(prev => !prev)}
         activeView={activeView}
         onSelectView={setActiveView}
+        currentUser={currentUser}
+        onLogout={handleLogout}
       />
 
       {/* 2. Main Body: Switch between Notebook Intelligence and PO Comparison */}

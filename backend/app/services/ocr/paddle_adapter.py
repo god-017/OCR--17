@@ -16,6 +16,7 @@ from PIL import Image, ImageOps
 os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
 os.environ.setdefault("PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT", "False")
 
+from app.config import settings
 from app.schemas.ocr_schemas import NormalizedOCRResult
 from .base import BaseOCREngine
 from .normalizer import normalize_paddleocr_result, normalize_empty_or_failed
@@ -31,14 +32,14 @@ class PaddleOCREngine(BaseOCREngine):
         self,
         lang: str = "en",
         ocr_version: str = "PP-OCRv6",
-        cpu_threads: int = 12,
-        rec_batch_size: int = 16,
+        cpu_threads: Optional[int] = None,
+        rec_batch_size: Optional[int] = None,
         det_limit_side_len: int = 960,
     ) -> None:
         self._lang = lang
         self._ocr_version = ocr_version
-        self._cpu_threads = cpu_threads
-        self._rec_batch_size = rec_batch_size
+        self._cpu_threads = cpu_threads if cpu_threads is not None else settings.OCR_CPU_THREADS
+        self._rec_batch_size = rec_batch_size if rec_batch_size is not None else settings.OCR_REC_BATCH_SIZE
         self._det_limit_side_len = det_limit_side_len
         self._lock = threading.Lock()
         self._pipeline = None

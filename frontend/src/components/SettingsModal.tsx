@@ -497,8 +497,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <p className="font-medium text-slate-200">Local Inference Runtime</p>
                       <p className="text-[10px] text-slate-400">
                         {modelsData?.runtime_installed
-                          ? `Ollama v${modelsData.runtime_version} Active on http://127.0.0.1:11434`
-                          : 'Ollama is currently offline at http://127.0.0.1:11434'}
+                          ? `Ollama v${modelsData.runtime_version} Active (Internal Server Runtime)`
+                          : 'Ollama internal service currently offline or starting up'}
                       </p>
                     </div>
                   </div>
@@ -534,11 +534,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </p>
                     <div className="space-y-1.5 text-[11px] text-slate-300 pl-1">
                       <p>
-                        <strong>1. Install Ollama:</strong> Download from <a href="https://ollama.com/download/windows" target="_blank" rel="noreferrer" className="text-cyan-400 underline inline-flex items-center gap-0.5">ollama.com <ExternalLink className="w-2.5 h-2.5" /></a> or run: <code className="bg-black/30 px-1.5 py-0.5 rounded font-mono text-cyan-300">winget install Ollama.Ollama</code>
+                        <strong>1. Server Container:</strong> Verify the internal <code>ollama</code> Docker container is running via <code>deploy/scripts/health-check.ps1</code> or <code>docker compose ps</code>.
                       </p>
                       <p>
-                        <strong>2. Download 3B Model:</strong> Open PowerShell or Terminal and run: <br />
-                        <code className="bg-black/30 px-1.5 py-0.5 rounded font-mono text-cyan-300 inline-block mt-0.5">ollama run llama3.2:3b</code>
+                        <strong>2. Pull Model on Server:</strong> Run in host terminal: <br />
+                        <code className="bg-black/30 px-1.5 py-0.5 rounded font-mono text-cyan-300 inline-block mt-0.5">docker compose exec ollama ollama pull llama3.2:3b</code>
                       </p>
                       <p>
                         <strong>3. Reconnect:</strong> Once the model starts, click <strong>Refresh Status</strong> above.
@@ -607,8 +607,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <p className="text-slate-200">384-dimensional normalized subword hash & local embeddings</p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Default AppData Location:</span>
-                    <p className="text-indigo-400 truncate">%APPDATA%\OpenNotebookAI\opennotebook.db</p>
+                    <span className="text-slate-400">Server Persistent Volume:</span>
+                    <p className="text-indigo-400 truncate">Configured server data volume (data/database, data/documents)</p>
                   </div>
                 </div>
               </div>

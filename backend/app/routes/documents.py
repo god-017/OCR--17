@@ -13,7 +13,9 @@ from app.config import settings
 from app.database import get_db, Document, DocumentPage, DocumentChunk, AppSettings
 from app.database.session import safe_commit
 from app.schemas.schemas import DocumentResponse, DocumentDetailResponse, DocumentPageResponse
+from app.services.auth import AuthenticatedUser, require_analyst_or_admin
 from app.services.document_processor import DocumentProcessor, calculate_sha256
+from app.services.logging_config import audit_log
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +43,7 @@ async def upload_documents(
     notebook_id: Optional[str] = Form(None),
     ocr_engine: Optional[str] = Form(None),
     background_tasks: BackgroundTasks = BackgroundTasks(),
+    current_user: AuthenticatedUser = Depends(require_analyst_or_admin),
     db: Session = Depends(get_db)
 ):
     if not files:
@@ -50,18 +53,22 @@ async def upload_documents(
     if not ocr_engine:
         setting = db.query(AppSettings).filter(AppSettings.key == "ocr_engine").first()
         ocr_engine = setting.value if setting and setting.value else settings.DEFAULT_OCR_ENGINE
+    if ocr_engine == "baidu" and not settings.ALLOW_CLOUD_OCR:
+        raise HTTPException(status_code=403, detail="Cloud OCR is disabled by company security policy.")
 
     created_docs = []
 
     for file in files:
-        # File extension validation
-        file_ext = Path(file.filename).suffix.lower()
+        safe_filename = Path(file.filename or "document.bin").name
+        file_ext = Path(safe_filename).suffix.lower()
         if file_ext not in settings.ALLOWED_EXTENSIONS:
             continue
 
         # Save to temporary storage to compute sha256 and validate size
-        temp_id = Path(file.filename).stem
-        temp_dest = settings.DOCUMENTS_DIR / f"temp_{temp_id}_{file.filename}"
+        temp_id = Path(safe_filename).stem
+        temp_dest = (settings.DOCUMENTS_DIR / f"temp_{temp_id}_{safe_filename}").resolve()
+        if not temp_dest.is_relative_to(settings.DOCUMENTS_DIR.resolve()):
+            raise HTTPException(status_code=400, detail="Invalid filename path.")
         with open(temp_dest, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
@@ -84,13 +91,16 @@ async def upload_documents(
             created_docs.append(existing)
             continue
 
-        # Permanent destination
-        permanent_dest = settings.DOCUMENTS_DIR / f"{sha256_hash[:16]}_{file.filename}"
+        # Permanent destination (sanitized against path traversal)
+        permanent_dest = (settings.DOCUMENTS_DIR / f"{sha256_hash[:16]}_{safe_filename}").resolve()
+        if not permanent_dest.is_relative_to(settings.DOCUMENTS_DIR.resolve()):
+            temp_dest.unlink(missing_ok=True)
+            raise HTTPException(status_code=400, detail="Invalid destination storage path.")
         shutil.move(temp_dest, permanent_dest)
 
         doc = Document(
             notebook_id=notebook_id,
-            filename=file.filename,
+            filename=safe_filename,
             file_type=file_ext.lstrip("."),
             file_size=file_size,
             sha256=sha256_hash,
@@ -109,6 +119,7 @@ async def upload_documents(
             continue
 
         created_docs.append(doc)
+        audit_log("document.uploaded", actor=current_user.username, details={"document_id": doc.id, "filename": safe_filename})
         # Schedule background parsing & chunking & indexing
         background_tasks.add_task(background_process, doc.id)
 
@@ -168,16 +179,21 @@ def get_page_thumbnail_image(document_id: str, page_number: int, db: Session = D
         DocumentPage.document_id == document_id,
         DocumentPage.page_number == page_number
     ).first()
-    if not page or not page.thumbnail_path or not Path(page.thumbnail_path).exists():
+    if not page or not page.thumbnail_path:
         raise HTTPException(status_code=404, detail="Thumbnail not available")
 
-    return FileResponse(page.thumbnail_path, media_type="image/png")
+    thumb_path = Path(page.thumbnail_path).resolve()
+    if not thumb_path.is_relative_to(settings.THUMBNAILS_DIR.resolve()) or not thumb_path.exists():
+        raise HTTPException(status_code=404, detail="Thumbnail not available")
+
+    return FileResponse(str(thumb_path), media_type="image/png")
 
 @router.post("/{document_id}/reprocess", response_model=DocumentResponse)
 def reprocess_document(
     document_id: str,
     ocr_engine: Optional[str] = None,
     background_tasks: BackgroundTasks = BackgroundTasks(),
+    current_user: AuthenticatedUser = Depends(require_analyst_or_admin),
     db: Session = Depends(get_db)
 ):
     doc = db.query(Document).filter(Document.id == document_id).first()
@@ -199,23 +215,31 @@ def reprocess_document(
     return doc
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_document(document_id: str, db: Session = Depends(get_db)):
+def delete_document(
+    document_id: str,
+    current_user: AuthenticatedUser = Depends(require_analyst_or_admin),
+    db: Session = Depends(get_db),
+):
     doc = db.query(Document).filter(Document.id == document_id).first()
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
 
-    # Clean up disk file
+    # Clean up disk file safely within DOCUMENTS_DIR
     try:
-        Path(doc.storage_path).unlink(missing_ok=True)
+        doc_path = Path(doc.storage_path).resolve()
+        if doc_path.is_relative_to(settings.DOCUMENTS_DIR.resolve()):
+            doc_path.unlink(missing_ok=True)
     except Exception:
         pass
 
-    # Clean up thumbnails
+    # Clean up thumbnails safely within THUMBNAILS_DIR
     pages = db.query(DocumentPage).filter(DocumentPage.document_id == doc.id).all()
     for p in pages:
         if p.thumbnail_path:
             try:
-                Path(p.thumbnail_path).unlink(missing_ok=True)
+                tp = Path(p.thumbnail_path).resolve()
+                if tp.is_relative_to(settings.THUMBNAILS_DIR.resolve()):
+                    tp.unlink(missing_ok=True)
             except Exception:
                 pass
 
@@ -224,6 +248,7 @@ def delete_document(document_id: str, db: Session = Depends(get_db)):
         db.execute(text("DELETE FROM chunks_fts WHERE document_id = :doc_id"), {"doc_id": doc.id})
         db.delete(doc)
         safe_commit(db)
+        audit_log("document.deleted", actor=current_user.username, details={"document_id": document_id, "filename": doc.filename})
     except Exception as e:
         logger.error(f"Failed to delete document {document_id}: {e}")
         db.rollback()

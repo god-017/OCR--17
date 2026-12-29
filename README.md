@@ -142,3 +142,19 @@ To create a release bundle for Windows distribution:
 ```
 
 This compiles the Vite frontend, packages application resources, and prepares a standalone distribution directory under `dist_release/OpenNotebookAI_Windows` with a one-click launcher `Launch_OpenNotebook_AI.bat`. When Rust/Cargo is installed, running `npm run tauri build` in `frontend/` generates the native `.msi` / `.exe` installer.
+
+
+---
+
+## 🐳 Single-Container Production Deployment (Docker)
+
+OpenNotebook AI can also be deployed as a **single unified HTTPS container** (`Dockerfile` + `docker-compose.yml`) bundling Nginx TLS reverse proxy, compiled React SPA, FastAPI + PaddleOCR 3.x (`OCR_CPU_THREADS=6` default for 6-core / 16 GB RAM hosts), and internal Ollama (`llama3.2:3b` + `all-minilm`):
+
+```powershell
+Copy-Item .env.example .env
+# Set OPENNOTEBOOK_SECRET_KEY, OPENNOTEBOOK_ADMIN_PASSWORD, and CORS_ORIGINS in .env
+.\deploy\scripts\install.ps1          # Use -UseGpu if NVIDIA GPU + container toolkit installed
+.\deploy\scripts\health-check.ps1
+```
+
+See [docs/PRODUCTION_ARCHITECTURE.md](docs/PRODUCTION_ARCHITECTURE.md), [docs/INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md), and [docs/SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md) for complete server documentation.

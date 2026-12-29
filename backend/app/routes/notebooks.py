@@ -7,18 +7,25 @@ from sqlalchemy import func
 from app.database import get_db, Notebook, Document
 from app.database.session import safe_commit
 from app.schemas.schemas import NotebookCreate, NotebookUpdate, NotebookResponse
+from app.services.auth import AuthenticatedUser, require_analyst_or_admin
+from app.services.logging_config import audit_log
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/notebooks", tags=["notebooks"])
 
 @router.post("", response_model=NotebookResponse, status_code=status.HTTP_201_CREATED)
-def create_notebook(payload: NotebookCreate, db: Session = Depends(get_db)):
+def create_notebook(
+    payload: NotebookCreate,
+    current_user: AuthenticatedUser = Depends(require_analyst_or_admin),
+    db: Session = Depends(get_db),
+):
     try:
         notebook = Notebook(name=payload.name, description=payload.description)
         db.add(notebook)
         safe_commit(db)
         db.refresh(notebook)
+        audit_log("notebook.created", actor=current_user.username, details={"notebook_id": notebook.id})
         return NotebookResponse(
             id=notebook.id,
             name=notebook.name,
@@ -104,13 +111,18 @@ def update_notebook(notebook_id: str, payload: NotebookUpdate, db: Session = Dep
         raise HTTPException(status_code=500, detail=f"Database error: {str(e)}")
 
 @router.delete("/{notebook_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_notebook(notebook_id: str, db: Session = Depends(get_db)):
+def delete_notebook(
+    notebook_id: str,
+    current_user: AuthenticatedUser = Depends(require_analyst_or_admin),
+    db: Session = Depends(get_db),
+):
     try:
         nb = db.query(Notebook).filter(Notebook.id == notebook_id).first()
         if not nb:
             raise HTTPException(status_code=404, detail="Notebook not found")
         db.delete(nb)
         safe_commit(db)
+        audit_log("notebook.deleted", actor=current_user.username, details={"notebook_id": notebook_id})
         return None
     except HTTPException:
         raise

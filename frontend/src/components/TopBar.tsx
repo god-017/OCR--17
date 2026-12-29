@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import {
   Plus, Share2, MoreVertical, Settings, Check, Edit2,
-  ChevronDown, Trash2, Sun, Moon, ShieldCheck, BookOpen
+  ChevronDown, Trash2, Sun, Moon, ShieldCheck, BookOpen, LogOut, User
 } from 'lucide-react';
 import { Notebook } from '../types';
+import { AuthUser } from '../services/api';
 
 interface TopBarProps {
   notebooks: Notebook[];
@@ -18,6 +19,8 @@ interface TopBarProps {
   onToggleTheme?: () => void;
   activeView?: 'notebook' | 'po_comparison';
   onSelectView?: (view: 'notebook' | 'po_comparison') => void;
+  currentUser?: AuthUser | null;
+  onLogout?: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -32,7 +35,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   isDarkMode = false,
   onToggleTheme,
   activeView = 'notebook',
-  onSelectView
+  onSelectView,
+  currentUser,
+  onLogout,
 }) => {
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [titleInput, setTitleInput] = useState(activeNotebook ? activeNotebook.name : 'Untitled notebook');
@@ -239,6 +244,26 @@ export const TopBar: React.FC<TopBarProps> = ({
               </>
             )}
           </button>
+        )}
+
+        {/* Authenticated User & Sign Out */}
+        {currentUser && (
+          <div className="hidden md:flex items-center gap-1.5 pl-2 border-l border-[#e0e0e0] dark:border-[#262837] text-xs">
+            <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f1f3f4] dark:bg-[#1a1c29] text-[#3c4043] dark:text-[#cbd5e1]">
+              <User className="w-3 h-3 text-[#1a73e8]" />
+              <span className="font-medium">{currentUser.username}</span>
+              <span className="text-[10px] opacity-70">({currentUser.role})</span>
+            </span>
+            {onLogout && (
+              <button
+                onClick={onLogout}
+                className="p-1.5 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 text-[#5f6368] hover:text-rose-600 transition"
+                title="Sign Out"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         )}
 
         {/* Settings Gear */}

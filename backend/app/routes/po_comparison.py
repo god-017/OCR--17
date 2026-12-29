@@ -5,14 +5,17 @@ Enforces 100% on-device processing and company data privacy.
 import io
 import json
 import logging
+from pathlib import Path
 from typing import Optional, Dict
-from fastapi import APIRouter, UploadFile, File, HTTPException, Response, status
+from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, Response, status
 from fastapi.responses import StreamingResponse
 
 from app.config import settings
 from app.schemas.po_schemas import (
     POComparisonReport, PODocumentData, POChatRequest, POChatResponse
 )
+from app.services.auth import AuthenticatedUser, require_analyst_or_admin
+from app.services.logging_config import audit_log
 from app.services.po_extractor import POExtractor
 from app.services.po_comparator import POComparator
 from app.services.po_exporter import POExporter
@@ -39,7 +42,8 @@ def get_privacy_status():
 @router.post("/compare-files", response_model=POComparisonReport)
 async def compare_purchase_order_files(
     requirement_file: UploadFile = File(..., description="Requirement Document (PDF, Image, or DOCX)"),
-    po_file: UploadFile = File(..., description="Purchase Order Document (PDF, Image, or DOCX)")
+    po_file: UploadFile = File(..., description="Purchase Order Document (PDF, Image, or DOCX)"),
+    current_user: AuthenticatedUser = Depends(require_analyst_or_admin),
 ):
     """
     Upload and compare a Requirement Document and Purchase Order.
@@ -48,23 +52,29 @@ async def compare_purchase_order_files(
     try:
         req_bytes = await requirement_file.read()
         po_bytes = await po_file.read()
+        max_bytes = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024
 
         if not req_bytes:
             raise HTTPException(status_code=400, detail="Requirement document file is empty.")
         if not po_bytes:
             raise HTTPException(status_code=400, detail="Purchase order file is empty.")
+        if len(req_bytes) > max_bytes or len(po_bytes) > max_bytes:
+            raise HTTPException(status_code=413, detail=f"Uploaded file exceeds maximum {settings.MAX_UPLOAD_SIZE_MB} MB limit.")
+
+        req_name = Path(requirement_file.filename or "document_a.pdf").name
+        po_name = Path(po_file.filename or "document_b.pdf").name
 
         # Extract structured data from both documents strictly locally
         req_data = await POExtractor.extract_document(
             file_bytes=req_bytes,
-            filename=requirement_file.filename,
+            filename=req_name,
             document_type="requirement_document",
             upload_label="Requirement / Reference Upload Slot",
         )
 
         po_data = await POExtractor.extract_document(
             file_bytes=po_bytes,
-            filename=po_file.filename,
+            filename=po_name,
             document_type="purchase_order",
             upload_label="Purchase Order Upload Slot",
         )
@@ -74,6 +84,11 @@ async def compare_purchase_order_files(
 
         # Cache report for download
         _report_cache[report.comparison_id] = report
+        audit_log(
+            "po.compared",
+            actor=current_user.username,
+            details={"comparison_id": report.comparison_id, "doc_a": req_name, "doc_b": po_name, "status": report.overall_status},
+        )
 
         return report
 

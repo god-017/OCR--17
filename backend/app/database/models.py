@@ -144,3 +144,16 @@ class OCRUsage(Base):
     month_year = Column(String(7), nullable=False, index=True)  # YYYY-MM for monthly quota tracking
     created_at = Column(DateTime, default=utc_now, nullable=False)
     metadata_json = Column(Text, nullable=True)
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    username = Column(String(120), unique=True, nullable=False, index=True)
+    full_name = Column(String(200), nullable=False, default="")
+    role = Column(String(30), nullable=False, default="analyst")  # admin, analyst, viewer
+    password_hash = Column(Text, nullable=False)
+    is_active = Column(Boolean, default=True, nullable=False)
+    created_at = Column(DateTime, default=utc_now, nullable=False)
+    updated_at = Column(DateTime, default=utc_now, onupdate=utc_now, nullable=False)

@@ -1,70 +1,45 @@
-# Python & Virtual Environments
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
 *.so
-.Python
 .venv/
 venv/
-env/
-ENV/
 .pytest_cache/
-.coverage
-htmlcov/
 
-# Node / Frontend / Vite
+# Node / Frontend
 node_modules/
-**/node_modules/
+frontend/dist/
 dist/
-**/dist/
 build/
-**/build/
-*.local
 
-# Tauri / Rust Builds
-frontend/src-tauri/target/
-**/target/
-
-# Packaging, Releases & Staging
-dist_release/
-installer_staging/
-*.exe
-*.msi
-*.spec.bak
-
-# Environment Variables & Secrets
+# Secrets & Certificates
 .env
 .env.*
 !.env.example
-*.pem
-*.key
-*.pfx
-*.p12
+config/.env
+deploy/nginx/ssl/*.key
+deploy/nginx/ssl/*.pem
+deploy/nginx/ssl/*.crt
+deploy/nginx/ssl/*.pfx
+!deploy/nginx/ssl/README.md
 
-# Local Databases, Logs & Private Uploaded Documents
-*.db
-*.db-shm
-*.db-wal
-*.sqlite
-*.sqlite3
-*.log
-*.tmp
-logs/
-tmp/
-temp/
-uploads/
-backend/tests/test_data/
+# Persistent Data, Models & Logs (mounted via Docker volumes at runtime)
+data/database/*.db*
+data/database/*.sqlite*
+data/documents/*
+!data/documents/.gitkeep
+data/thumbnails/*
+!data/thumbnails/.gitkeep
+data/models/**
+!data/models/.gitkeep
+!data/models/paddleocr/.gitkeep
+!data/models/ollama/.gitkeep
+data/backups/*
+!data/backups/.gitkeep
+logs/*.log*
+tests/test_data/
 
-# Local AI / OCR Model Weights (downloaded or bundled offline)
-*.gguf
-*.bin
-*.pdmodel
-*.pdiparams
-*.onnx
-models/
-.ollama/
-
-# OS / IDE Artifacts
+# OS / IDE
 .DS_Store
 Thumbs.db
 .vscode/

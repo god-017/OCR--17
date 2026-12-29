@@ -1,0 +1,3 @@
+# Mirrors root docker-compose.yml for direct execution inside deploy/docker/
+include:
+  - ../../docker-compose.yml

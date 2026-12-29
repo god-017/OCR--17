@@ -1,12 +1,70 @@
 import {
-  Notebook, DocumentItem, DocumentPage, Conversation,
+  Notebook, DocumentItem, Conversation,
   OCREngineInfo, OCRSettings, OCRUsage, ModelsOverview, CitationItem
 } from '../types';
 
-const API_BASE = '/api';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
+const TOKEN_STORAGE_KEY = 'opennotebook_access_token';
 
-async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, options);
+export interface AuthUser {
+  user_id: string;
+  username: string;
+  full_name: string;
+  role: 'admin' | 'analyst' | 'viewer' | string;
+  is_active: boolean;
+}
+
+export function getAuthToken(): string | null {
+  try {
+    return sessionStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setAuthToken(token: string | null): void {
+  try {
+    if (token) {
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+let unauthorizedHandler: (() => void) | null = null;
+export function onUnauthorized(cb: () => void): void {
+  unauthorizedHandler = cb;
+}
+
+function authHeaders(extra?: HeadersInit): HeadersInit {
+  const token = getAuthToken();
+  const base: Record<string, string> = {};
+  if (token) {
+    base['Authorization'] = `Bearer ${token}`;
+  }
+  if (extra && typeof extra === 'object' && !Array.isArray(extra)) {
+    return { ...base, ...(extra as Record<string, string>) };
+  }
+  return base;
+}
+
+async function apiFetch(url: string, options: RequestInit = {}): Promise<Response> {
+  const res = await fetch(url, {
+    ...options,
+    headers: authHeaders(options.headers),
+  });
+  if (res.status === 401 && unauthorizedHandler && !url.includes('/api/auth/login')) {
+    setAuthToken(null);
+    unauthorizedHandler();
+  }
+  return res;
+}
+
+async function fetchJson<T>(url: string, options: RequestInit = {}): Promise<T> {
+  const res = await apiFetch(url, options);
   if (!res.ok) {
     let errMessage = `Error ${res.status}: ${res.statusText}`;
     try {
@@ -19,6 +77,29 @@ async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  // Authentication & Session
+  async getAuthStatus(): Promise<{ auth_enabled: boolean; bootstrap_required: boolean }> {
+    return fetchJson(`${API_BASE}/auth/status`);
+  },
+  async login(username: string, password: string): Promise<{ access_token: string; token_type: string; user: AuthUser }> {
+    const res = await fetchJson<{ access_token: string; token_type: string; user: AuthUser }>(
+      `${API_BASE}/auth/login`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      }
+    );
+    setAuthToken(res.access_token);
+    return res;
+  },
+  async getMe(): Promise<AuthUser> {
+    return fetchJson(`${API_BASE}/auth/me`);
+  },
+  logout(): void {
+    setAuthToken(null);
+  },
+
   // Notebooks
   async getNotebooks(): Promise<Notebook[]> {
     return fetchJson(`${API_BASE}/notebooks`);
@@ -38,7 +119,11 @@ export const api = {
     });
   },
   async deleteNotebook(id: string): Promise<void> {
-    await fetch(`${API_BASE}/notebooks/${id}`, { method: 'DELETE' });
+    const res = await apiFetch(`${API_BASE}/notebooks/${id}`, { method: 'DELETE' });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Delete failed');
+    }
   },
 
   // Documents
@@ -55,7 +140,7 @@ export const api = {
     if (notebookId) formData.append('notebook_id', notebookId);
     if (ocrEngine) formData.append('ocr_engine', ocrEngine);
 
-    const res = await fetch(`${API_BASE}/documents/upload`, {
+    const res = await apiFetch(`${API_BASE}/documents/upload`, {
       method: 'POST',
       body: formData
     });
@@ -66,7 +151,11 @@ export const api = {
     return res.json();
   },
   async deleteDocument(id: string): Promise<void> {
-    await fetch(`${API_BASE}/documents/${id}`, { method: 'DELETE' });
+    const res = await apiFetch(`${API_BASE}/documents/${id}`, { method: 'DELETE' });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Delete failed');
+    }
   },
   async reprocessDocument(id: string, ocrEngine?: string): Promise<DocumentItem> {
     const url = ocrEngine
@@ -83,6 +172,11 @@ export const api = {
     thumbnail_available: boolean;
   }> {
     return fetchJson(`${API_BASE}/documents/${docId}/pages/${pageNumber}`);
+  },
+  getThumbnailUrl(docId: string, pageNumber: number): string {
+    const token = getAuthToken();
+    const base = `${API_BASE}/documents/${docId}/pages/${pageNumber}/thumbnail`;
+    return token ? `${base}?token=${encodeURIComponent(token)}` : base;
   },
 
   // OCR
@@ -181,7 +275,7 @@ export const api = {
     return fetchJson(`${API_BASE}/chat/conversations/${id}`);
   },
   async deleteConversation(id: string): Promise<void> {
-    await fetch(`${API_BASE}/chat/conversations/${id}`, { method: 'DELETE' });
+    await apiFetch(`${API_BASE}/chat/conversations/${id}`, { method: 'DELETE' });
   },
 
   // Purchase Order Comparison
@@ -190,7 +284,7 @@ export const api = {
     formData.append('requirement_file', reqFile);
     formData.append('po_file', poFile);
 
-    const res = await fetch(`${API_BASE}/po-comparison/compare-files`, {
+    const res = await apiFetch(`${API_BASE}/po-comparison/compare-files`, {
       method: 'POST',
       body: formData
     });
@@ -208,7 +302,9 @@ export const api = {
     return fetchJson(`${API_BASE}/po-comparison/privacy-status`);
   },
   getPOExportUrl(comparisonId: string, format: 'pdf' | 'csv' | 'json'): string {
-    return `${API_BASE}/po-comparison/reports/${comparisonId}/export/${format}`;
+    const token = getAuthToken();
+    const base = `${API_BASE}/po-comparison/reports/${comparisonId}/export/${format}`;
+    return token ? `${base}?token=${encodeURIComponent(token)}` : base;
   },
   async chatPOComparison(params: {
     message: string;

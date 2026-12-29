@@ -1,0 +1,19 @@
+# Production Server Operational Settings Template
+# Reference parameters used alongside `.env`
+
+[server]
+company_fqdn = opennotebook.company.local
+https_port = 443
+http_redirect_port = 80
+uvicorn_workers = 1 # Required: SQLite WAL single-writer consistency
+
+[resources]
+ollama_num_parallel = 2
+ollama_max_loaded_models = 2
+backend_memory_limit = 6g
+ollama_memory_limit = 8g
+
+[retention]
+backup_retention_days = 30
+audit_log_max_bytes = 10485760
+audit_log_backup_count = 10

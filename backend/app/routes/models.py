@@ -72,9 +72,8 @@ async def pull_model(payload: ModelSelectRequest):
         raise HTTPException(
             status_code=503,
             detail=(
-                "Ollama runtime is not reachable at http://127.0.0.1:11434. "
-                "Please download and start Ollama on your Windows computer first. "
-                "Setup guide: https://ollama.com/download/windows"
+                f"Ollama runtime is not reachable at {settings.OLLAMA_BASE_URL}. "
+                "Ensure the internal Ollama service container or approved company Ollama host is running."
             )
         )
 
